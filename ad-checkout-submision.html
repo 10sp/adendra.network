@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T-Shirt Sign Up Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .form-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+    .form-description {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e1e8ed;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    button {
+      background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .required {
+      color: #e74c3c;
+    }
+    .success-message {
+      display: none;
+      background-color: #d4edda;
+      color: #155724;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .error-message {
+      display: none;
+      background-color: #f8d7da;
+      color: #721c24;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    #fileInput {
+      padding: 10px;
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+    #fileInput:hover {
+      border-color: #3498db;
+    }
+    #fileInput.dragover {
+      border-color: #3498db;
+      background-color: rgba(52, 152, 219, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>T-Shirt Sign Up</h1>
+    <p class="form-description">Enter your details to sign up for a T-Shirt</p>
+    
+    <form id="tshirtForm">
+      <div class="form-group">
+        <label for="name">Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="size">Shirt Size <span class="required">*</span></label>
+        <select id="size" name="size" required>
+          <option value="">Select Size</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="comments">Other Thoughts or Comments</label>
+        <textarea id="comments" name="comments" placeholder="Any additional information..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="photo">File (Optional)</label>
+        <div id="fileInput" onclick="document.getElementById('photo').click()">
+          Click to upload a file or drag and drop
+          <input type="file" id="photo" name="photo" style="display: none;" />
+        </div>
+        <div id="fileName" style="margin-top: 10px; font-size: 14px; color: #666;"></div>
+      </div>
+      
+      <button type="submit">Submit</button>
+    </form>
+    
+    <div id="successMessage" class="success-message">
+      <h2>Thank You!</h2>
+      <p>Your T-shirt sign up has been received successfully.</p>
+    </div>
+    
+    <div id="errorMessage" class="error-message">
+      <h2>Submission Error</h2>
+      <p id="errorMessageText">There was an issue submitting your form. Please try again.</p>
+    </div>
+  </div>
+
+  <script>
+    // Handle file input display
+    document.getElementById('photo').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : '';
+      document.getElementById('fileName').textContent = fileName;
+    });
+    
+    // Handle drag and drop
+    const fileInput = document.getElementById('fileInput');
+    fileInput.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      fileInput.classList.add('dragover');
+    });
+    
+    fileInput.addEventListener('dragleave', function() {
+      fileInput.classList.remove('dragover');
+    });
+    
+    fileInput.addEventListener('drop', function(e) {
+      e.preventDefault();
+      fileInput.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        document.getElementById('photo').files = e.dataTransfer.files;
+        document.getElementById('fileName').textContent = e.dataTransfer.files[0].name;
+      }
+    });
+    
+    // Handle form submission
+    document.getElementById('tshirtForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitButton = this.querySelector('button');
+      const originalText = submitButton.textContent;
+      submitButton.textContent = 'Submitting...';
+      submitButton.disabled = true;
+      
+      // Get form data
+      const name = document.getElementById('name').value;
+      const size = document.getElementById('size').value;
+      const comments = document.getElementById('comments').value || 'No comments';
+      const file = document.getElementById('photo').files[0];
+      
+      // Create a formatted message
+      const message = `*New T-Shirt Sign Up*\n\n*Name:* ${name}\n*Shirt Size:* ${size}\n*Comments:* ${comments}`;
+      
+      // Check if a file is provided
+      if (file) {
+        // Determine the appropriate API method based on file type
+        const fileType = file.type;
+        let apiMethod = 'sendDocument';
+        let fileField = 'document';
+        
+        // Use specific methods for certain file types
+        if (fileType.startsWith('image/')) {
+          apiMethod = 'sendPhoto';
+          fileField = 'photo';
+        } else if (fileType.startsWith('video/')) {
+          apiMethod = 'sendVideo';
+          fileField = 'video';
+        } else if (fileType.startsWith('audio/')) {
+          apiMethod = 'sendAudio';
+          fileField = 'audio';
+        }
+        
+        // Use the appropriate API method
+        const formData = new FormData();
+        formData.append('chat_id', '-4795407436');
+        formData.append(fileField, file);
+        formData.append('caption', message);
+        formData.append('parse_mode', 'Markdown');
+        
+        fetch(`https://api.telegram.org/bot7918152804:AAEfqKOSPdTW26F1OpWBhn3onVP3pk-6Jgs/${apiMethod}`, {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            // Show success message
+            document.getElementById('tshirtForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+          } else {
+            // If specific method fails, try sendDocument as fallback
+            console.error(`${apiMethod} failed:`, data);
+            return sendDocumentFallback(message, file);
+          }
+        })
+        .catch(error => {
+          console.error(`${apiMethod} error:`, error);
+          // Fallback to sendDocument
+          return sendDocumentFallback(message, file);
+        })
+        .then(() => {
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+        });
+      } else {
+        // Use sendMessage API when no file is provided
+        sendMessageToTelegram(message)
+        .then(() => {
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+        });
+      }
+      
+      // Function to send message to Telegram
+      function sendMessageToTelegram(message) {
+        const messageData = new URLSearchParams();
+        messageData.append('chat_id', '-4795407436');
+        messageData.append('text', message);
+        messageData.append('parse_mode', 'Markdown');
+        
+        return fetch('https://api.telegram.org/bot7918152804:AAEfqKOSPdTW26F1OpWBhn3onVP3pk-6Jgs/sendMessage', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: messageData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            // Show success message
+            document.getElementById('tshirtForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            return Promise.resolve();
+          } else {
+            throw new Error(data.description || 'Unknown error');
+          }
+        })
+        .catch(error => {
+          // Show error message
+          document.getElementById('errorMessageText').textContent = 'Error: ' + error.message;
+          document.getElementById('errorMessage').style.display = 'block';
+          return Promise.reject(error);
+        });
+      }
+      
+      // Fallback function to send document
+      function sendDocumentFallback(message, file) {
+        const formData = new FormData();
+        formData.append('chat_id', '-4795407436');
+        formData.append('document', file);
+        formData.append('caption', message);
+        formData.append('parse_mode', 'Markdown');
+        
+        return fetch('https://api.telegram.org/bot7918152804:AAEfqKOSPdTW26F1OpWBhn3onVP3pk-6Jgs/sendDocument', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            // Show success message
+            document.getElementById('tshirtForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            return Promise.resolve();
+          } else {
+            throw new Error(data.description || 'Unknown error');
+          }
+        })
+        .catch(error => {
+          // Show error message
+          document.getElementById('errorMessageText').textContent = 'Error: ' + error.message;
+          document.getElementById('errorMessage').style.display = 'block';
+          return Promise.reject(error);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
